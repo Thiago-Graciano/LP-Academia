@@ -1,0 +1,17 @@
+.section { padding: var(--section-y) var(--pad); background: var(--chalk); color: var(--black); }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: start; }
+.card { display: grid; gap: 28px; padding: 40px 36px 36px; border-radius: 28px; background: #fff; }
+.card[data-featured='true'] { background: var(--yellow); }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.name { font-size: 34px; font-weight: 700; }
+.badge { padding: 7px 14px; border-radius: 999px; background: var(--black); color: var(--yellow); font-size: 13px; font-weight: 700; }
+.price { display: flex; align-items: baseline; gap: 8px; font-weight: 500; }
+.price :global(.display) { font-size: 84px; font-weight: 900; }
+.text { opacity: 0.75; }
+.features { display: grid; gap: 14px; padding-top: 28px; border-top: 1px solid rgb(12 12 12 / 0.15); font-weight: 500; }
+.features li { display: flex; gap: 12px; }
+.features li::before { content: '✓'; font-weight: 800; }
+
+@media (max-width: 960px) {
+  .grid { grid-template-columns: 1fr; max-width: 520px; }
+}

@@ -1,0 +1,14 @@
+.section {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 48px 64px;
+  padding: var(--section-y) var(--pad);
+  background: var(--yellow);
+  color: var(--black);
+}
+.title { font-size: clamp(72px, 9vw, 128px); font-weight: 900; line-height: 0.86; }
+.side { display: grid; gap: 28px; justify-items: start; max-width: 400px; }
+.text { font-size: 18px; line-height: 1.55; opacity: 0.85; }
+.info { display: grid; gap: 6px; font-style: normal; font-size: 15px; font-weight: 500; opacity: 0.8; }
