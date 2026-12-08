@@ -1,0 +1,20 @@
+.tapes {
+  position: relative;
+  height: clamp(200px, 22vw, 300px);
+  overflow: hidden;
+  background: var(--black);
+}
+.tape {
+  position: absolute;
+  left: -20%;
+  display: flex;
+  width: max-content;
+  padding: 16px 0;
+  font: 900 clamp(28px, 3.2vw, 44px)/1 var(--font-display);
+  letter-spacing: 0.02em;
+  will-change: transform;
+}
+.item { display: inline-flex; align-items: center; gap: 28px; padding-right: 28px; }
+.diamond { width: 14px; height: 14px; rotate: 45deg; background: currentColor; }
+.yellow { top: 52%; rotate: 4deg; background: var(--yellow); color: var(--black); }
+.dark { top: 12%; rotate: -4deg; background: var(--graphite); color: var(--yellow); border-block: 2px solid var(--yellow); }
