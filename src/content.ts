@@ -53,12 +53,14 @@ export const modalities = {
 
 export const plans = {
   title: 'Planos sem\nletra miúda.',
-  lead: 'Sem taxa de matrícula. Para cancelar, basta avisar com 30 dias de antecedência.',
+  lead: 'Quanto mais tempo de plano, mais carga na barra e menos peso no bolso.',
+  // `plates`: pares de anilhas no desenho da barra. `months`: duração, para calcular a economia.
   items: [
-    { name: 'Mensal', price: 219, text: 'Para conhecer o método sem compromisso longo.', features: ['Treinos ilimitados em turma', 'Avaliação física inicial', 'Seus treinos no aplicativo'] },
-    { name: 'Trimestral', price: 189, text: 'O ciclo completo de 8 semanas, com reavaliação.', features: ['Tudo do plano Mensal', 'Reavaliação a cada 8 semanas', 'Uma sessão individual por mês'], featured: true },
-    { name: 'Anual', price: 159, text: 'Para quem quer resultado e constância no ano todo.', features: ['Tudo do plano Trimestral', 'Plano alimentar com nutricionista parceira', 'Congelamento de até 30 dias'] },
+    { name: 'Mensal', price: 219, months: 1, plates: 1, load: 'Carga leve', text: 'Para conhecer o método sem compromisso longo.', features: ['Treinos ilimitados em turma', 'Avaliação física inicial', 'Seus treinos no aplicativo'] },
+    { name: 'Trimestral', price: 189, months: 3, plates: 2, load: 'Carga certa', text: 'O ciclo completo de 8 semanas, com reavaliação.', features: ['Tudo do plano Mensal', 'Reavaliação a cada 8 semanas', 'Uma sessão individual por mês'], featured: true },
+    { name: 'Anual', price: 159, months: 12, plates: 3, load: 'Carga máxima', text: 'Para quem quer resultado e constância no ano todo.', features: ['Tudo do plano Trimestral', 'Plano alimentar com nutricionista parceira', 'Congelamento de até 30 dias'] },
   ],
+  assurances: ['Sem taxa de matrícula', 'Primeira aula por nossa conta', 'Cancele avisando com 30 dias'],
 }
 
 export const testimonials = {
