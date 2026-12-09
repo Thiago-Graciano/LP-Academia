@@ -1,39 +1,66 @@
 import { useRef } from 'react'
 import { SectionHead } from '../components/SectionHead'
 import { method } from '../content'
-import { gsap, MEDIA, useGSAP } from '../lib/motion'
+import { gsap, MEDIA, ScrollTrigger, useGSAP } from '../lib/motion'
 import s from './Method.module.css'
 
-/** Quatro etapas ligadas por uma linha que se desenha com o scroll. */
+/** Marca como "alcançadas" as etapas até `index`; o CSS cuida da transição de cada uma. */
+function markReached(steps: HTMLElement[], index: number) {
+  steps.forEach((step, i) => step.toggleAttribute('data-reached', i <= index))
+}
+
+/**
+ * Quatro etapas ligadas por uma linha de progresso.
+ * Desktop: a seção fixa na tela e a linha cresce com o scroll; cada etapa acende
+ * exatamente quando a linha chega na bolinha dela (ritmo igual entre as quatro).
+ * Mobile: sem linha, cada etapa acende ao entrar na tela.
+ */
 export function Method() {
   const root = useRef<HTMLElement>(null)
 
   useGSAP(() => {
-    gsap.matchMedia().add(MEDIA.motion, () => {
-      gsap.timeline({ scrollTrigger: { trigger: '[data-steps]', start: 'top 75%', end: 'top 30%', scrub: 1 } })
-        .fromTo('[data-line]', { strokeDashoffset: 1 }, { strokeDashoffset: 0, ease: 'none', duration: 1 }, 0)
-        .from('[data-dot]', { scale: 0.2, autoAlpha: 0, ease: 'back.out(2)', duration: 0.2, stagger: 0.27 }, 0)
-        .from('[data-step-text]', { y: 24, autoAlpha: 0, ease: 'enter', duration: 0.2, stagger: 0.27 }, 0.05)
+    const steps = gsap.utils.toArray<HTMLElement>('[data-step]')
+    const mm = gsap.matchMedia()
+    markReached(steps, 0)
+
+    mm.add(`${MEDIA.motion} and ${MEDIA.desktop}`, () => {
+      const lastStep = steps.length - 1
+      const tl = gsap.timeline({
+        // 'bottom bottom': fixa quando a linha das etapas está inteira na tela, mesmo em notebook baixo.
+        scrollTrigger: { trigger: root.current, start: 'bottom bottom', end: '+=110%', pin: true, scrub: 0.8 },
+        onUpdate() {
+          // A linha ocupa 85% da timeline; os 15% finais seguram a última etapa acesa antes de soltar.
+          const line = Math.min(1, tl.progress() / 0.85)
+          markReached(steps, Math.floor(line * lastStep + 0.001))
+        },
+      })
+      tl.fromTo('[data-progress]', { scaleX: 0 }, { scaleX: 1, ease: 'none', duration: 0.85 })
+        .to({}, { duration: 0.15 })
+    })
+
+    mm.add(`${MEDIA.motion} and (max-width: 899px)`, () => {
+      const triggers = steps.map((step) =>
+        ScrollTrigger.create({ trigger: step, start: 'top 82%', once: true, onEnter: () => step.toggleAttribute('data-reached', true) }),
+      )
+      return () => triggers.forEach((t) => t.kill())
     })
   }, { scope: root })
 
   return (
     <section ref={root} id="metodo" className={s.method} aria-labelledby="metodo-title">
       <SectionHead id="metodo-title" title={method.title} lead={method.lead} />
-      <div data-steps className={s.wrap}>
-        <svg className={s.track} aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 100 2">
-          <line data-line x1="0" y1="1" x2="100" y2="1" pathLength={1} />
-        </svg>
+      <div className={s.wrap}>
+        <div className={s.track} aria-hidden="true"><span data-progress className={s.progress} /></div>
         <ol className={s.steps}>
-        {method.steps.map((step, i) => (
-          <li key={step.title} className={s.step}>
-            <span data-dot className={s.dot}>{i + 1}</span>
-            <div data-step-text>
-              <h3 className={`display ${s.title}`}>{step.title}</h3>
-              <p className={s.text}>{step.text}</p>
-            </div>
-          </li>
-        ))}
+          {method.steps.map((step, i) => (
+            <li key={step.title} data-step className={s.step}>
+              <span className={s.dot}>{i + 1}</span>
+              <div className={s.body}>
+                <h3 className={`display ${s.title}`}>{step.title}</h3>
+                <p className={s.text}>{step.text}</p>
+              </div>
+            </li>
+          ))}
         </ol>
       </div>
     </section>
