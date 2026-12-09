@@ -1,20 +1,24 @@
+/*
+ * As fitas cruzam no centro, em X. A altura cresce com a largura da tela porque, girada 4°,
+ * a ponta da fita sobe/desce ~3,5% da largura: assim nenhuma ponta encosta na borda.
+ */
 .tapes {
   position: relative;
-  height: clamp(200px, 22vw, 300px);
+  height: max(200px, calc(7vw + 130px));
   overflow: hidden;
   background: var(--black);
 }
 .tape {
   position: absolute;
-  left: -20%;
-  display: flex;
-  width: max-content;
-  padding: 16px 0;
+  top: 50%;
+  left: 50%;
+  /* Centraliza a fita no bloco; o giro é em volta do centro dela, então o X cruza no meio. */
+  translate: -50% -50%;
   font: 900 clamp(28px, 3.2vw, 44px)/1 var(--font-display);
   letter-spacing: 0.02em;
-  will-change: transform;
 }
+.track { display: flex; width: max-content; padding: 16px 0; will-change: transform; }
 .item { display: inline-flex; align-items: center; gap: 28px; padding-right: 28px; }
 .diamond { width: 14px; height: 14px; rotate: 45deg; background: currentColor; }
-.yellow { top: 52%; rotate: 4deg; background: var(--yellow); color: var(--black); }
-.dark { top: 12%; rotate: -4deg; background: var(--graphite); color: var(--yellow); border-block: 2px solid var(--yellow); }
+.yellow { rotate: 4deg; background: var(--yellow); color: var(--black); }
+.dark { rotate: -4deg; background: var(--graphite); color: var(--yellow); border-block: 2px solid var(--yellow); }
