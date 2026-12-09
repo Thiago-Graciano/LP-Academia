@@ -1,0 +1,42 @@
+.hero { position: relative; background: var(--black); }
+.stage { position: relative; height: 100svh; overflow: hidden; }
+.photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: transform; }
+.mask { position: absolute; inset: 0; width: 100%; height: 100%; }
+.word {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: min(30vw, 62svh);
+  letter-spacing: 0.01em;
+}
+.glow {
+  position: absolute;
+  inset: 25% 15% 20%;
+  border-radius: 50%;
+  background: var(--yellow);
+  opacity: 0.16;
+  filter: blur(160px);
+  pointer-events: none;
+}
+.tagline { position: absolute; top: 112px; left: var(--pad); font-size: 15px; font-weight: 500; opacity: 0.7; }
+.intro { position: absolute; left: var(--pad); bottom: 72px; display: grid; gap: 28px; max-width: 520px; }
+.lead { font-size: 19px; line-height: 1.5; opacity: 0.85; }
+.ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+.hint { position: absolute; right: var(--pad); bottom: 84px; font-size: 14px; font-weight: 500; opacity: 0.7; }
+
+/* Fim do scroll: degradê e números por cima da foto. Sem animação, vira um bloco comum abaixo. */
+.outro { position: relative; min-height: 100svh; display: flex; align-items: flex-end; }
+:global(.motion) .outro { position: absolute; inset: 0; pointer-events: none; }
+.shade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgb(12 12 12 / 0.05), rgb(12 12 12 / 0.95)); }
+.outroContent { position: relative; width: 100%; padding: 0 var(--pad) 96px; }
+.outroTitle { font-size: clamp(64px, 9.4vw, 136px); max-width: 11ch; }
+.rule { margin: 48px 0; border: 0; border-top: 1px solid rgb(243 244 246 / 0.25); }
+.stats { display: flex; flex-wrap: wrap; gap: 32px 96px; margin: 0; }
+.stats dt { font-size: 64px; font-weight: 900; color: var(--yellow); }
+.stats dd { margin: 6px 0 0; font-size: 15px; font-weight: 500; opacity: 0.7; }
+
+@media (max-width: 760px) {
+  .tagline { top: 96px; }
+  .intro { right: var(--pad); bottom: 40px; }
+  .hint { display: none; }
+  .word { font-size: 32vw; }
+}

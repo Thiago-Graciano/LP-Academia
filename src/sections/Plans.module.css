@@ -1,0 +1,64 @@
+.section { padding: var(--section-y) var(--pad); background: var(--chalk); color: var(--black); }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: center; perspective: 1400px; }
+
+/* Cards pretos; o recomendado é amarelo, maior e com uma fita de "Mais escolhido" no canto. */
+.card {
+  position: relative;
+  display: grid;
+  gap: 22px;
+  padding: 36px 34px 34px;
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--black);
+  color: var(--chalk);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.card[data-featured='true'] { padding-block: 52px 44px; background: var(--yellow); color: var(--black); box-shadow: 0 40px 80px rgb(12 12 12 / 0.25); }
+
+.tape {
+  position: absolute;
+  top: 30px;
+  right: -64px;
+  display: flex;
+  gap: 18px;
+  padding: 7px 0;
+  background: var(--black);
+  color: var(--yellow);
+  font: 800 13px/1 var(--font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  rotate: 35deg;
+  border-block: 2px solid var(--yellow);
+}
+
+/* A barra com anilhas. No hover ela é "levantada". */
+.barbell { width: 100%; max-width: 240px; overflow: visible; transition: translate 0.45s cubic-bezier(0.34, 1.7, 0.64, 1); }
+.card:hover .barbell { translate: 0 -8px; }
+.shaft, .collar { fill: currentColor; opacity: 0.55; }
+.plate { fill: var(--yellow); }
+.card[data-featured='true'] .plate { fill: var(--black); }
+
+.top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.name { font-size: 38px; font-weight: 800; }
+.load { font-size: 13px; font-weight: 700; opacity: 0.6; }
+.price { display: flex; align-items: baseline; gap: 8px; font-weight: 500; }
+.price :global(.display) { font-size: clamp(64px, 6vw, 88px); font-weight: 900; font-variant-numeric: tabular-nums; }
+.saving { justify-self: start; padding: 6px 12px; border-radius: 999px; background: var(--yellow); color: var(--black); font-size: 13px; font-weight: 700; }
+.card[data-featured='true'] .saving { background: var(--black); color: var(--yellow); }
+.saving[data-empty='true'] { background: rgb(243 244 246 / 0.12); color: inherit; }
+.text { opacity: 0.75; }
+.features { display: grid; gap: 12px; padding-top: 22px; border-top: 1px solid currentColor; border-top-color: rgb(127 127 127 / 0.35); font-weight: 500; }
+.features li { display: flex; gap: 12px; }
+.features li::before { content: '✓'; font-weight: 800; color: var(--yellow); }
+.card[data-featured='true'] .features li::before { color: var(--black); }
+
+.assurances { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; margin-top: 40px; font-size: 15px; font-weight: 600; }
+.assurances li { display: flex; align-items: center; gap: 10px; }
+.assurances li::before { content: ''; width: 10px; height: 10px; rotate: 45deg; background: var(--black); }
+
+@media (max-width: 960px) {
+  .grid { grid-template-columns: 1fr; max-width: 520px; }
+  .assurances { justify-content: start; }
+}

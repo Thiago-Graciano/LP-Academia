@@ -1,0 +1,44 @@
+.widget {
+  position: fixed;
+  z-index: 40;
+  right: 20px;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 10px 26px 10px 22px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgb(27 27 27 / 0.85);
+  backdrop-filter: blur(20px);
+  translate: 0 140%;
+  transition: translate 0.5s var(--ease-enter);
+}
+.widget[data-visible='true'] { translate: 0 0; }
+
+.bar { position: relative; width: 200px; height: 52px; }
+.shaft { position: absolute; inset: 24px 0; height: 4px; border-radius: 2px; background: rgb(243 244 246 / 0.6); }
+
+/* Cada par fica mais perto do centro e menor que o anterior, como numa barra real. */
+.pair { --h: calc(46px - var(--i) * 6px); }
+.plate {
+  position: absolute;
+  top: calc(26px - var(--h) / 2);
+  width: 9px;
+  height: var(--h);
+  border-radius: 3px;
+  border: 1px solid rgb(243 244 246 / 0.25);
+  transition: background-color 0.3s, border-color 0.3s, translate 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.plate:first-child { left: calc(52px - var(--i) * 11px); translate: -24px 0; }
+.plate:last-child { right: calc(52px - var(--i) * 11px); translate: 24px 0; }
+.pair[data-on='true'] .plate { background: var(--yellow); border-color: var(--yellow); translate: 0 0; }
+
+.label { display: block; font-size: 11px; opacity: 0.6; }
+.kg { font: 900 26px/1 var(--font-display); color: var(--yellow); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 600px) {
+  .bar { width: 150px; }
+  .plate:first-child { left: calc(36px - var(--i) * 9px); }
+  .plate:last-child { right: calc(36px - var(--i) * 9px); }
+}
